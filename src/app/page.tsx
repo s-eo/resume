@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex p-8 pb-20 sm:p-0 font-[family-name:var(--font-geist-sans)] select-none">
+    <div className="main-layout flex px-0 py-8 sm:py-0 sm:px-8 ">
         <div className="w-1/2 hidden sm:block">
           <img className="photo" src="/photo_main.jpg"/>
         </div>
-        <article className="w-full sm:w-1/2 flex flex-col items-center justify-center">
+        <article className="flex flex-col w-full justify-start items-center sm:article-layout">
             <header
                 className="mt-4 text-balance text-2xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-6xl"
             >Elena Konstantinova</header>
