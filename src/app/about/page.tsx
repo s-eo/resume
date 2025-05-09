@@ -11,7 +11,7 @@ export default function AboutPage() {
                   </header>
                   <p className="mt-8 sm:mt-12 text-balance text-1xl text-gray-700 sm:text-2xl dark:text-white">Experienced Frontend Developer
                       with a
-                      strong desire to make a mark in Israel&#39;s IT industry. Committed to crafting usercentric web
+                      strong desire to make a mark in Israel&#39;s IT industry. Committed to crafting user centric web
                       solutions
                       and collaborating with innovative teams for impactful projects.</p>
               </article>

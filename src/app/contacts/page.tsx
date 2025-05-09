@@ -1,0 +1,43 @@
+import Link from "next/link"
+
+enum SocialMedia {
+    'linkedin' = 'linkedin',
+    'facebook' = 'facebook',
+    'instagram' = 'instagram',
+    'github' = 'github',
+}
+
+const socialLinks = {
+    [SocialMedia.linkedin]: 'https://www.linkedin.com/in/elena-konstantinova-458591273/',
+    [SocialMedia.github]: 'https://github.com/s-eo',
+    [SocialMedia.facebook]: 'https://www.facebook.com/konstantinovaskakovskayaelena',
+    [SocialMedia.instagram]: 'https://www.instagram.com/skakovskayaelena/',
+};
+
+export default function Contacts() {
+
+    return (
+        <div className="main-layout bg-black sm:flex sm:py-24">
+            <img className="p-8 sm:p-0 sm:w-1/3" src="/photo_contacts.jpg"></img>
+            <div className="text-white flex flex-col gap-y-12 sm:gap-y-2 justify-around ml-20">
+                <p className="text-2xl font-semibold">Reach out</p>
+                <div>
+                    <p className="text-xl font-semibold">Elena Konstantinova</p>
+                    <p className="mt-4 select-text">eoskakovskaya@gmail.com</p>
+                </div>
+                <div>
+                    <p className="uppercase text-xs font-semibold">Connect with me</p>
+                    <div className="flex invert mt-4 gap-x-3">
+                        {
+                            Object.entries(socialLinks).map(([resource, link]) => (
+                                <Link key={resource} href={link}>
+                                    <img src={"/" + resource + ".png"} className="h-8"></img>
+                                </Link>
+                            ))
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
