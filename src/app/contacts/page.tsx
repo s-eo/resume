@@ -1,4 +1,7 @@
+'use client';
+import Image from 'next/image'
 import Link from "next/link"
+import {SyntheticEvent, useCallback} from "react";
 
 enum SocialMedia {
     'linkedin' = 'linkedin',
@@ -15,6 +18,19 @@ const socialLinks = {
 };
 
 export default function Contacts() {
+    const defaultLinkSrc = '/link.png';
+
+    const handleError = useCallback((event: SyntheticEvent<HTMLImageElement>) => {
+        try {
+            // try ones to set default icon
+            // in case when no icon for social media resource was found
+            const target = event.currentTarget as HTMLImageElement;
+            if (!target.dataset.src) {
+                event.currentTarget.src = defaultLinkSrc;
+                target.dataset.src = 'new';
+            }
+        } catch (e) { console.error(e); }
+    }, []);
 
     return (
         <div className="main-layout bg-black sm:flex sm:py-24">
@@ -31,7 +47,13 @@ export default function Contacts() {
                         {
                             Object.entries(socialLinks).map(([resource, link]) => (
                                 <Link key={resource} href={link}>
-                                    <img src={"/" + resource + ".png"} className="h-8"></img>
+                                    <Image src={"/" + resource + ".png"}
+                                         alt={"Link to social media " + resource}
+                                         width="32"
+                                         height="32"
+                                         onError={handleError}
+                                         unoptimized={true}
+                                    />
                                 </Link>
                             ))
                         }
