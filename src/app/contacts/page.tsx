@@ -17,8 +17,9 @@ const socialLinks = {
     [SocialMedia.instagram]: 'https://www.instagram.com/skakovskayaelena/',
 };
 
+const defaultImgSrc = '/link.png';
+
 export default function Contacts() {
-    const defaultLinkSrc = '/link.png';
 
     const handleError = useCallback((event: SyntheticEvent<HTMLImageElement>) => {
         try {
@@ -26,10 +27,43 @@ export default function Contacts() {
             // in case when no icon for social media resource was found
             const target = event.currentTarget as HTMLImageElement;
             if (!target.dataset.src) {
-                event.currentTarget.src = defaultLinkSrc;
+                event.currentTarget.src = defaultImgSrc;
                 target.dataset.src = 'new';
             }
         } catch (e) { console.error(e); }
+    }, []);
+
+    const visualizeCopy = () => {
+        const copy = document.getElementById('copy') as HTMLImageElement;
+        const copied = document.getElementById('copied') as HTMLImageElement;
+
+        copy.dataset.active = '';
+        copied.dataset.active = 'true';
+
+        setTimeout(() => {
+            copy.dataset.active = 'true';
+            copied.dataset.active = '';
+        }, 1000);
+    }
+
+    const handleCopyClick = useCallback(() => {
+        const selection = window.getSelection();
+        const emailElement = document.getElementById("email");
+
+        if (selection && selection.rangeCount > 0) {
+            selection.removeAllRanges();
+        }
+
+        if (emailElement && selection) {
+            const range = document.createRange();
+            range.selectNode(emailElement);
+            selection.addRange(range);
+            navigator.clipboard.writeText(emailElement.textContent || '')
+                .then(() => {
+                    selection.removeAllRanges();
+                    visualizeCopy();
+                });
+        }
     }, []);
 
     return (
@@ -39,7 +73,18 @@ export default function Contacts() {
                 <p className="text-2xl font-semibold">Reach out</p>
                 <div>
                     <p className="text-xl font-semibold">Elena Konstantinova</p>
-                    <p className="mt-4 select-text">eoskakovskaya@gmail.com</p>
+                    <p className="mt-4 select-text">
+                        <span id="email" className="mr-3">eoskakovskaya@gmail.com</span>
+                        <span>
+                            <img id="copy" src="/copy.png"
+                                 data-active
+                                 className="h-5 inline-block invert cursor-pointer
+                                  transition hidden data-[active='true']:inline-block"
+                                 onClick={handleCopyClick}/>
+                            <img id="copied" src="/ok.png"
+                                 className="h-5 cursor-pointer transition hidden data-[active='true']:inline-block"/>
+                        </span>
+                    </p>
                 </div>
                 <div>
                     <p className="uppercase text-xs font-semibold">Connect with me</p>
