@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SwitchTheme from "@/app/components/SwitchTheme";
 
 export default function Home() {
   return (
@@ -17,6 +18,9 @@ export default function Home() {
                   dark:bg-white dark:text-black hover:dark:border-white hover:dark:bg-black hover:dark:text-white">
                 <button>Reach out</button>
             </Link>
+            <div className="sm:absolute top-8 right-8">
+                <SwitchTheme/>
+            </div>
         </article>
     </div>
   );
