@@ -1,3 +1,5 @@
+import {Further, Previous} from "@/app/components/PrevioiusFurther";
+
 export interface ExperienceCardProps {
     year: number;
     title: string;
@@ -33,10 +35,12 @@ const jobsList: Array<ExperienceCardProps> = [
 export default function ExperiencePage() {
     return (
         <div className="w-full main-layout p-14 sm:flex sm:justify-around dark:bg-black">
+            <Previous url="/about" />
             <header className="text-4xl font-semibold w-min mb-16">Experience &&nbsp;Education</header>
             <div className="w-6/12">{jobsList.map(job =>
                 <ExperienceCard {...job} key={job.title + job.place} />
             )}</div>
+            <Further url="/skills" />
         </div>
     );
 }

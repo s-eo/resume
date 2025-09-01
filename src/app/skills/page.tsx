@@ -1,4 +1,5 @@
 import React, {ReactElement} from "react";
+import {Further, Previous} from "@/app/components/PrevioiusFurther";
 
 type SkillProps = {
     title: string,
@@ -64,6 +65,7 @@ const renderSkills = (skills: Array<SkillProps>) => skills.map((props: SkillProp
 export default function Skills() {
     return (
         <div className="main-layout py-16 px-8 sm:px-24 dark:bg-black">
+            <Previous url="/experience" />
             <header className="text-4xl font-semibold w-min mb-16">Skills &&nbsp;Proficiencies</header>
             <div className="w-full flex">
                 <div className="flex-1">
@@ -75,6 +77,7 @@ export default function Skills() {
                     {renderSkills(languageSkills)}
                 </div>
             </div>
+            <Further url="/contacts" />
         </div>
     );
 }

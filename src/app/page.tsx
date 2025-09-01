@@ -1,12 +1,12 @@
 import Link from "next/link";
 import SwitchTheme from "@/app/components/SwitchTheme";
+import {Further, Previous} from "@/app/components/PrevioiusFurther";
 
 export default function Home() {
   return (
-    <div className="main-layout flex px-0 py-8 sm:py-0 sm:px-8 ">
-        <div className="w-1/2 hidden sm:block">
-          <img className="photo" src="/photo_main.jpg"/>
-        </div>
+    <div className="main-layout flex px-0 py-8 sm:py-0 sm:px-8">
+        <Previous  url={'/contacts'}/>
+        <img className="photo w-1/2 hidden sm:block self-center" src="/photo_main.jpg"/>
         <article className="flex flex-col w-full justify-start items-center sm:article-layout">
             <header
                 className="mt-4 text-balance text-2xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-6xl"
@@ -22,6 +22,7 @@ export default function Home() {
                 <SwitchTheme/>
             </div>
         </article>
+        <Further url={'/about'}/>
     </div>
   );
 }

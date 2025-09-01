@@ -8,7 +8,7 @@
   }
 
   .main-layout {
-    @apply min-h-screen font-[family-name:var(--font-geist-sans)] select-none;
+    @apply h-screen font-[family-name:var(--font-geist-sans)] select-none;
   }
   .article-layout {
     @apply flex flex-col justify-center w-1/2;
