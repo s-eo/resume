@@ -2,16 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .w-half-screen {
+    width: 50vw;
+  }
+
+  .main-layout {
+    @apply h-screen font-[family-name:var(--font-geist-sans)] select-none;
+  }
+  .article-layout {
+    @apply flex flex-col justify-center w-1/2;
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --dark-bg: #0a0a0a;
+  --dark-foredground: #ededed;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: var(--dark-bg);
+    --foreground: var(--dark-foredground);
   }
+}
+
+html.dark {
+  --background: var(--dark-bg);
+  --foreground: var(--dark-foredground);
 }
 
 body {
